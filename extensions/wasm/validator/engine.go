@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/ArmanAvanesyan/go-config/extensions/wasm/internal/runtimeinit"
+
 	"github.com/tetratelabs/wazero"
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
 )
@@ -22,7 +24,7 @@ type PolicyEngine struct {
 // an engine. The module must export wasm_alloc, wasm_dealloc, validate,
 // error_ptr, and error_len. See docs/architecture.md#validation-wasm-abi.
 func NewPolicyEngine(ctx context.Context, wasmBytes []byte) (*PolicyEngine, error) {
-	rt := wazero.NewRuntime(ctx)
+	rt := runtimeinit.New(ctx)
 	if _, err := wasi_snapshot_preview1.Instantiate(ctx, rt); err != nil {
 		_ = rt.Close(ctx)
 		return nil, fmt.Errorf("policy engine: wasi init: %w", err)
