@@ -9,6 +9,8 @@ import (
 	"os"
 	"sync"
 
+	"github.com/ArmanAvanesyan/go-config/extensions/wasm/internal/runtimeinit"
+
 	"github.com/tetratelabs/wazero"
 	"github.com/tetratelabs/wazero/api"
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
@@ -43,7 +45,7 @@ func New(ctx context.Context, wasmPath string) (*Engine, error) {
 // It also instantiates the WASI snapshot_preview1 host module, which is required
 // for binaries compiled with the wasm32-wasip1 target.
 func NewFromBytes(ctx context.Context, wasmBytes []byte) (*Engine, error) {
-	rt := wazero.NewRuntime(ctx)
+	rt := runtimeinit.New(ctx)
 
 	if _, err := wasi_snapshot_preview1.Instantiate(ctx, rt); err != nil {
 		_ = rt.Close(ctx)
